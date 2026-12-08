@@ -1,6 +1,6 @@
 name = "erdos264_lean4_proof"
 version = "0.1.0"
-defaultTargets = ["Erdos264"]
+defaultTargets = ["Erdos264", "Challenge", "Solution"]
 
 [[require]]
 name = "mathlib"
@@ -9,3 +9,9 @@ rev = "v4.33.1"
 
 [[lean_lib]]
 name = "Erdos264"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

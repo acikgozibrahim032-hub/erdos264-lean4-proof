@@ -19,7 +19,10 @@ jobs:
           python3 - <<'PY'
           import pathlib, re, sys
 
-          files = sorted(pathlib.Path(".").glob("Erdos264/**/*.lean")) + [pathlib.Path("Erdos264.lean")]
+          files = sorted(pathlib.Path(".").glob("Erdos264/**/*.lean")) + [
+              pathlib.Path("Erdos264.lean"),
+              pathlib.Path("Solution.lean"),
+          ]
           forbidden = [
               ("sorry", r"\bsorry\b"),
               ("admit", r"\badmit\b"),
@@ -63,5 +66,5 @@ jobs:
       - name: Build and audit axioms
         shell: bash
         run: |
-          lake build
-          printf 'import Erdos264\n#print axioms Erdos264.erdos_264.variants.example\n' | lake env lean --stdin
+          lake build Challenge Solution Erdos264
+          printf 'import Solution\n#print axioms Erdos264.erdos_264.variants.example\n' | lake env lean --stdin

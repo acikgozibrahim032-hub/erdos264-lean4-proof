@@ -1,14 +1,16 @@
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.NumberTheory.Real.Irrational
-import Mathlib.Order.Bounds.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
-import Mathlib.Topology.Algebra.InfiniteSum.Basic
-import Mathlib.Topology.Algebra.InfiniteSum.NatInt
-import Mathlib.Topology.Algebra.InfiniteSum.Order
-import Mathlib.Topology.Algebra.InfiniteSum.Ring
+module
+
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.NumberTheory.Real.Irrational
+public import Mathlib.Order.Bounds.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+public import Mathlib.Topology.Algebra.InfiniteSum.Basic
+public import Mathlib.Topology.Algebra.InfiniteSum.NatInt
+public import Mathlib.Topology.Algebra.InfiniteSum.Order
+public import Mathlib.Topology.Algebra.InfiniteSum.Ring
 
 /-!
 # Erdős Problem #264 (`erdos_264.variants.example`): $2^{2^n}$ Is an Irrationality Sequence
@@ -41,6 +43,8 @@ is irrational.
    Since `2 * b (N + 1) - 1` is odd, `|2 * b (N + 1) - 1| ≥ 1`, forcing
    `2 ^ (2 ^ (N + 1)) ≤ (B + 1) ^ 2`, contradicting `N` sufficiently large.
 -/
+
+@[expose] public section
 
 namespace Erdos264
 

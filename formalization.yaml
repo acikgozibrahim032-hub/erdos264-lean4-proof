@@ -1,0 +1,85 @@
+version: "v0.4"
+
+project:
+  name: "erdos264-lean4-proof"
+  description: >-
+    A machine-checked Lean 4 formalization of Erdős's (1975) theorem for Erdős Problem #264
+    (erdos_264.variants.example): the sequence a_n = 2^(2^n) is an irrationality sequence,
+    meaning that for every bounded sequence of nonzero integers b_n with 2^(2^n) + b_n ≠ 0,
+    the series ∑ 1 / (2^(2^n) + b_n) is irrational. Matches
+    Erdos264.erdos_264.variants.example in Google DeepMind's Formal Conjectures repository.
+  authors:
+    - "İbrahim Açıkgöz"
+  responsible_maintainers:
+    - "İbrahim Açıkgöz"
+  license: "MIT"
+
+sources:
+  - title: "Some problems and results on the irrationality of the sum of infinite series"
+    authors:
+      - "Paul Erdős"
+    id: "J. Math. Sci. 10 (1975), 1-7"
+    type: "article"
+    relationship: "formalizes"
+    author_endorsement: "n/a"
+  - title: "Erdős Problem #264"
+    id: "https://www.erdosproblems.com/264"
+    type: "web post"
+    relationship: "background"
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - title: "Formal Conjectures: Erdős Problem #264"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/264.lean"
+    relationship: "other"
+    note: "Proves the statement Erdos264.erdos_264.variants.example from FormalConjectures/ErdosProblems/264.lean."
+
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11J72"
+    - "11B37"
+
+status:
+  scope: >-
+    Proves that a_n = 2^(2^n) is an irrationality sequence (Erdos264.erdos_264.variants.example)
+    via an elementary scaled-tail and Sylvester-recurrence argument using only standard Lean
+    axioms (propext, Classical.choice, Quot.sound).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Erdos264.erdos_264.variants.example"
+      file: "Erdos264/VariantsExample.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "gemini"
+      framework: "AI-assisted formalization with human direction and Lean 4 CI verification"
+      prompting_notes: "Proof strategy, Lean 4 formalization, and refactoring iterated with AI assistance and verified with Lean 4."
+  notes: "All proofs are fully kernel-checked in Lean 4 with zero sorries and only standard axioms."
+
+review:
+  status: "self-assessed"
+  notes: "Verified via GitHub Actions Lean 4 build and Palomar Comparator preflight."
+
+alignment:
+  namespace: "Erdos264"
+  statements:
+    - source: "Erdős (1975): 2^(2^n) is an irrationality sequence"
+      lean: "Erdos264.erdos_264.variants.example"
+      module: "Solution"
+      status: "proved"
+      note: "Exact statement match to FormalConjectures/ErdosProblems/264.lean."

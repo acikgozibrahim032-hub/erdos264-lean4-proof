@@ -1,1 +1,3 @@
-import Erdos264.VariantsExample
+module
+
+public import Erdos264.VariantsExample
