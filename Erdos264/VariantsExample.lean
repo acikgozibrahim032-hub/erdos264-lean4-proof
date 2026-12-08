@@ -138,6 +138,20 @@ private lemma two_pow_add_le (a k : ℕ) : 2 ^ a + k ≤ 2 ^ (a + k) := by
       rw [show a + (k + 1) = (a + k) + 1 by omega]; ring
     omega
 
+private lemma prod_range_le_prod_range {f g : ℕ → ℝ} {n : ℕ}
+    (hf : ∀ i < n, 0 ≤ f i) (hfg : ∀ i < n, f i ≤ g i) :
+    ∏ i ∈ Finset.range n, f i ≤ ∏ i ∈ Finset.range n, g i := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [Finset.prod_range_succ, Finset.prod_range_succ]
+    have hfn : 0 ≤ f n := hf n (Nat.lt_succ_self n)
+    have hgn : f n ≤ g n := hfg n (Nat.lt_succ_self n)
+    have hprod_nn : 0 ≤ ∏ i ∈ Finset.range n, f i :=
+      Finset.prod_nonneg fun i hi => hf i (Nat.lt_trans (Finset.mem_range.mp hi) (Nat.lt_succ_self n))
+    exact mul_le_mul (ih (fun i hi => hf i (Nat.lt_succ_of_lt hi)) (fun i hi => hfg i (Nat.lt_succ_of_lt hi)))
+      hgn hfn (le_trans hprod_nn (ih (fun i hi => hf i (Nat.lt_succ_of_lt hi)) (fun i hi => hfg i (Nat.lt_succ_of_lt hi))))
+
 private lemma abs_two_mul_sub_one_ge_one (z : ℤ) : (1 : ℤ) ≤ |2 * z - 1| := by
   rcases le_or_gt (2 * z - 1) 0 with h | h
   · rw [abs_of_nonpos h]; omega
@@ -365,7 +379,7 @@ theorem erdos_264.variants.example : IsIrrationalitySequence (fun n ↦ 2 ^ (2 ^
       have h1 : ∏ j ∈ Finset.range (N + 1 - N₁),
           ((|c (N₁ + j)| : ℝ) / (2 : ℝ) ^ (2 ^ (N₁ + j))) ≤
           ∏ j ∈ Finset.range (N + 1 - N₁), ((1 : ℝ) + 1 / (2 : ℝ) ^ (j + 2)) := by
-        refine Finset.prod_le_prod (fun j _ => by positivity) (fun j _ => ?_)
+        refine prod_range_le_prod_range (fun j _ => by positivity) (fun j _ => ?_)
         have hcp := hc_pos (N₁ + j) (by omega)
         have hup := (hc_bounds (N₁ + j) (by omega)).2
         rw [abs_of_pos (show (0 : ℝ) < (c (N₁ + j) : ℝ) by exact_mod_cast hcp)]
