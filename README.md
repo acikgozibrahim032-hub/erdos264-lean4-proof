@@ -12,7 +12,7 @@ theorem erdos_264.variants.example : IsIrrationalitySequence (fun n ↦ 2 ^ (2 ^
 ```
 
 ## Verification Standard
-- **Toolchain:** `leanprover/lean4:v4.33.1` / `mathlib4` `rev = "v4.33.1"` (matching `google-deepmind/formal-conjectures`)
+- **Toolchain:** `leanprover/lean4:v4.36.0` / `mathlib4` `rev = "v4.36.0"` (satisfying Palomar's `≥ v4.35.0-rc2` minimum)
 - **Integrity:** `0 sorry`, `0 admit`, `0 native_decide`, no monolith `import Mathlib`, `0` warnings
 - **Axioms:** strictly `[propext, Classical.choice, Quot.sound]`
 
